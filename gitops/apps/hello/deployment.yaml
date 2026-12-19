@@ -12,7 +12,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: acrlab0269d6aa.azurecr.io/pushti:latest
+          image: acrlab0269d6aa.azurecr.io/pushti:3dca37898b9e5a94070c6b1cd88c92e0ae7a27f2
           ports:
             - containerPort: 8080
           readinessProbe:
