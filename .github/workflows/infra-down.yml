@@ -1,0 +1,59 @@
+name: Stop infrastructure
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+
+env:
+  ARM_USE_OIDC: true
+  ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+  ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+  ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+jobs:
+  stop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "~> 1.9"
+
+      - name: Azure login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Write backend config
+        run: |
+          cat > backend.hcl <<EOF
+          resource_group_name  = "rg-lab-tfstate"
+          storage_account_name = "${{ secrets.BACKEND_STORAGE_ACCOUNT }}"
+          container_name       = "tfstate"
+          use_azuread_auth     = true
+          EOF
+
+      - name: "Destroy Stage 4: Monitoring"
+        run: |
+          cd 04-monitoring
+          terraform init -backend-config=../backend.hcl
+          terraform destroy -auto-approve
+
+      - name: "Destroy Stage 3: Argo CD"
+        run: |
+          cd 03-argocd
+          terraform init -backend-config=../backend.hcl
+          terraform destroy -auto-approve
+
+      - name: "Destroy Stage 2: AKS cluster"
+        run: |
+          cd 02-aks
+          terraform init -backend-config=../backend.hcl
+          terraform destroy -auto-approve

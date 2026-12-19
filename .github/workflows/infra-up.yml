@@ -1,0 +1,79 @@
+name: Start infrastructure
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: write
+
+env:
+  ARM_USE_OIDC: true
+  ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+  ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+  ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "~> 1.9"
+
+      - name: Azure login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Write backend config
+        run: |
+          cat > backend.hcl <<EOF
+          resource_group_name  = "rg-lab-tfstate"
+          storage_account_name = "${{ secrets.BACKEND_STORAGE_ACCOUNT }}"
+          container_name       = "tfstate"
+          use_azuread_auth     = true
+          EOF
+
+      - name: "Stage 2: AKS cluster"
+        run: |
+          cd 02-aks
+          terraform init -backend-config=../backend.hcl
+          terraform apply -auto-approve
+
+      - name: Get AKS credentials
+        run: |
+          az aks get-credentials -g rg-lab-platform -n aks-lab --overwrite-existing
+
+      - name: "Stage 3: Argo CD"
+        run: |
+          cd 03-argocd
+          terraform init -backend-config=../backend.hcl
+          terraform apply -auto-approve
+
+      - name: "Stage 4: Monitoring"
+        run: |
+          cd 04-monitoring
+          terraform init -backend-config=../backend.hcl
+          terraform apply -auto-approve
+
+      - name: Deploy Argo CD application
+        run: |
+          kubectl apply -f gitops/argocd/hello-app.yaml
+
+      - name: Wait for app and print URL
+        run: |
+          echo "Waiting for LoadBalancer IP..."
+          for i in $(seq 1 30); do
+            IP=$(kubectl -n hello get svc hello -o jsonpath='{.status.loadBalancer.ingress[0].ip}' 2>/dev/null)
+            if [ -n "$IP" ]; then
+              echo "App is live at: http://$IP"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Timed out waiting for IP"
