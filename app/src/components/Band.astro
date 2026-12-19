@@ -1,0 +1,31 @@
+﻿---
+interface Props {
+  variant?: 'light' | 'dark';
+  grounds?: number;
+}
+const { variant = 'light' } = Astro.props;
+---
+
+<div class:list={['craft-band', variant === 'dark' && 'craft-band-dark']} aria-hidden="true">
+  <svg
+    width="1440"
+    height="30"
+    viewBox="0 0 1440 30"
+    fill="none"
+    preserveAspectRatio="xMidYMid slice"
+  >
+    <path d="M0 3H1440M0 27H1440" stroke="currentColor"></path>
+    {
+      Array.from({ length: 48 }, (_, i) => (
+        <g transform={`translate(${i * 30} 0)`}>
+          <path
+            d="M3 15L15 5L27 15L15 25Z M9 15L15 10L21 15L15 20Z"
+            stroke="currentColor"
+            stroke-width="1.4"
+          />
+          <path d="M0 15H5M25 15H30" stroke="currentColor" />
+        </g>
+      ))
+    }
+  </svg>
+</div>

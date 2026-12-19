@@ -1,0 +1,58 @@
+﻿---
+import Ornament from './Ornament.astro';
+---
+
+<section class="story" id="story" aria-labelledby="story-title">
+  <div class="container story-grid">
+    <figure class="story-visual">
+      <div class="story-frame">
+        <span class="story-frame-label">THE PUSHTI COLLECTIVE · MYSURU</span>
+        <img
+          src="/images/artisan.svg"
+          alt="Illustration of a woman roasting grains over a low fire"
+          width="420"
+          height="480"
+          loading="lazy"
+        />
+        <span class="story-frame-bottom">Patient hands. A familiar recipe.</span>
+      </div>
+      <div class="story-rosette"><Ornament /></div>
+    </figure>
+    <div class="story-copy">
+      <p class="eyebrow">Our story</p>
+      <h2 class="display" id="story-title">
+        From our kitchens.<br /><span>To your everyday.</span>
+      </h2>
+      <p>
+        Pushti began in the kitchens of Mysuru, with women who know their grains by touch, their
+        roast by aroma, and their recipes by heart.
+      </p>
+      <p>
+        We bring together native Karnataka millets and grains, roast them slowly, and grind them on
+        stone. It’s the food we grew up with, made with the same care for your home.
+      </p>
+      <ul class="story-goods">
+        <li><span aria-hidden="true">✦</span> Native Karnataka grains</li>
+        <li><span aria-hidden="true">✦</span> Hand-roasted in small batches</li>
+        <li><span aria-hidden="true">✦</span> No preservatives</li>
+        <li><span aria-hidden="true">✦</span> A women’s collective</li>
+      </ul>
+      <blockquote class="pledge">
+        <p>
+          “When you choose Pushti, you nourish your family — and help a woman in Mysuru nourish
+          hers.”
+        </p>
+        <footer>The Pushti Collective</footer>
+      </blockquote>
+    </div>
+  </div>
+  <div class="grain-register" aria-label="Some of the native grains in our blends">
+    <div><span lang="kn">ರಾಗಿ</span><strong>Ragi</strong><small>Finger millet</small></div>
+    <Ornament />
+    <div><span lang="kn">ಜೋಳ</span><strong>Jowar</strong><small>Sorghum</small></div>
+    <Ornament />
+    <div><span lang="kn">ನವಣೆ</span><strong>Navane</strong><small>Foxtail millet</small></div>
+    <Ornament />
+    <div><span lang="kn">ಸಾಮೆ</span><strong>Saame</strong><small>Little millet</small></div>
+  </div>
+</section>

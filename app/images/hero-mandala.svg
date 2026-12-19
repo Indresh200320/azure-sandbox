@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Grain mandala: Mysore Chitrakale style -->
+  <defs>
+    <radialGradient id="bowlG" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#D4A84B"/>
+      <stop offset="55%" stop-color="#A0522D"/>
+      <stop offset="100%" stop-color="#6B3A1E"/>
+    </radialGradient>
+    <radialGradient id="mixG" cx="45%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#E8CFA8"/>
+      <stop offset="60%" stop-color="#C9A76A"/>
+      <stop offset="100%" stop-color="#A8823E"/>
+    </radialGradient>
+  </defs>
+
+  <!-- outer gesso circles -->
+  <circle cx="200" cy="200" r="196" fill="none" stroke="#B8860B" stroke-width="1.5" opacity="0.5"/>
+  <circle cx="200" cy="200" r="186" fill="none" stroke="#B8860B" stroke-width="1" stroke-dasharray="2 6" opacity="0.4"/>
+
+  <!-- rotating petals ring (decorative) -->
+  <g fill="none" stroke="#B8860B" stroke-width="1" opacity="0.35">
+    <g>
+      <ellipse cx="200" cy="40" rx="10" ry="18"/>
+      <ellipse cx="200" cy="360" rx="10" ry="18"/>
+      <ellipse cx="40" cy="200" rx="18" ry="10"/>
+      <ellipse cx="360" cy="200" rx="18" ry="10"/>
+      <ellipse cx="313" cy="87" rx="14" ry="14" transform="rotate(45 313 87)"/>
+      <ellipse cx="87" cy="313" rx="14" ry="14" transform="rotate(45 87 313)"/>
+      <ellipse cx="313" cy="313" rx="14" ry="14" transform="rotate(-45 313 313)"/>
+      <ellipse cx="87" cy="87" rx="14" ry="14" transform="rotate(-45 87 87)"/>
+      <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="120s" repeatCount="indefinite"/>
+    </g>
+  </g>
+
+  <!-- inner thin ring -->
+  <circle cx="200" cy="200" r="150" fill="none" stroke="#8B2500" stroke-width="1" opacity="0.35"/>
+  <circle cx="200" cy="200" r="142" fill="none" stroke="#B8860B" stroke-width="2" opacity="0.5"/>
+
+  <!-- steam curls -->
+  <g fill="none" stroke="#A19A8B" stroke-width="3" stroke-linecap="round" opacity="0.45">
+    <path d="M170 92 q-10 -16 0 -30 q10 -12 0 -26">
+      <animate attributeName="opacity" values="0.2;0.55;0.2" dur="3.5s" repeatCount="indefinite"/>
+    </path>
+    <path d="M200 84 q-10 -16 0 -30 q10 -12 0 -26">
+      <animate attributeName="opacity" values="0.45;0.15;0.45" dur="4s" repeatCount="indefinite"/>
+    </path>
+    <path d="M230 92 q-10 -16 0 -30 q10 -12 0 -26">
+      <animate attributeName="opacity" values="0.3;0.5;0.3" dur="4.6s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- bowl rim -->
+  <ellipse cx="200" cy="240" rx="112" ry="70" fill="url(#bowlG)" stroke="#8B2500" stroke-width="3"/>
+  <ellipse cx="200" cy="228" rx="98" ry="54" fill="#8FBC8F" opacity="0"/>
+  <ellipse cx="200" cy="228" rx="96" ry="52" fill="url(#mixG)" stroke="#D4A84B" stroke-width="2"/>
+
+  <!-- mixed grain texture -->
+  <g opacity="0.85">
+    <circle cx="160" cy="214" r="4.5" fill="#7A4A22"/>
+    <circle cx="236" cy="218" r="4" fill="#7A4A22"/>
+    <circle cx="200" cy="208" r="4" fill="#8B2500"/>
+    <circle cx="178" cy="238" r="4.5" fill="#8B2500"/>
+    <circle cx="226" cy="240" r="4.5" fill="#7A4A22"/>
+    <circle cx="150" cy="232" r="3.5" fill="#6B3A1E"/>
+    <circle cx="252" cy="230" r="4" fill="#6B3A1E"/>
+    <ellipse cx="205" cy="246" rx="6" ry="4" fill="#EDE1CE"/>
+    <ellipse cx="168" cy="250" rx="5" ry="3.5" fill="#EDE1CE"/>
+    <ellipse cx="238" cy="252" rx="5" ry="3.5" fill="#D4A84B"/>
+  </g>
+
+  <!-- wheat sprays on sides -->
+  <g stroke="#B8860B" stroke-width="2.5" fill="none" stroke-linecap="round">
+    <path d="M74 246 C64 196, 88 152, 118 136"/>
+    <path d="M326 246 C336 196, 312 152, 282 136"/>
+  </g>
+  <!-- left grains -->
+  <g transform="translate(118 136) rotate(-25)">
+    <g stroke="#D4A84B" stroke-width="2" stroke-linecap="round">
+      <line x1="0" y1="0" x2="0" y2="-46"/>
+    </g>
+    <g fill="#B8860B">
+      <ellipse cx="0" cy="-14" rx="6" ry="9"/>
+      <ellipse cx="-9" cy="-24" rx="5.5" ry="8" transform="rotate(-25 -9 -24)"/>
+      <ellipse cx="9" cy="-24" rx="5.5" ry="8" transform="rotate(25 9 -24)"/>
+      <ellipse cx="-8" cy="-36" rx="5" ry="7.5" transform="rotate(-20 -8 -36)"/>
+      <ellipse cx="8" cy="-36" rx="5" ry="7.5" transform="rotate(20 8 -36)"/>
+      <ellipse cx="0" cy="-48" rx="5" ry="8"/>
+    </g>
+  </g>
+  <g transform="translate(282 136) rotate(25)">
+    <g stroke="#D4A84B" stroke-width="2" stroke-linecap="round">
+      <line x1="0" y1="0" x2="0" y2="-46"/>
+    </g>
+    <g fill="#B8860B">
+      <ellipse cx="0" cy="-14" rx="6" ry="9"/>
+      <ellipse cx="-9" cy="-24" rx="5.5" ry="8" transform="rotate(-25 -9 -24)"/>
+      <ellipse cx="9" cy="-24" rx="5.5" ry="8" transform="rotate(25 9 -24)"/>
+      <ellipse cx="-8" cy="-36" rx="5" ry="7.5" transform="rotate(-20 -8 -36)"/>
+      <ellipse cx="8" cy="-36" rx="5" ry="7.5" transform="rotate(20 8 -36)"/>
+      <ellipse cx="0" cy="-48" rx="5" ry="8"/>
+    </g>
+  </g>
+
+  <!-- bowl foot -->
+  <path d="M164 306 q36 14 72 0" fill="none" stroke="#8B2500" stroke-width="3" stroke-linecap="round"/>
+</svg>

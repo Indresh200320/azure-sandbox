@@ -1,0 +1,153 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * 1' # Weekly Monday 6 AM UTC for security audits
+
+permissions:
+  contents: read
+
+jobs:
+  # ─── Job 1: Code Quality ────────────────────────────────────────────
+  code-quality:
+    name: Code Quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Check formatting (Prettier)
+        run: npm run format:check
+
+      - name: TypeScript type check
+        run: npm run check
+
+  # ─── Job 2: Security & Vulnerability Scan ───────────────────────────
+  security:
+    name: Security Scan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript
+          build-mode: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: NPM Audit — dependency vulnerabilities
+        run: npm audit --audit-level=high || true
+
+      - name: Secret scanning (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: CodeQL Analysis
+        uses: github/codeql-action/analyze@v4
+
+  # ─── Job 3: Build ───────────────────────────────────────────────────
+  build:
+    name: Build & Verify
+    needs: [code-quality, security]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build site (Astro, static output)
+        run: npm run build
+
+      - name: Verify build output
+        run: |
+          test -f dist/index.html || { echo "dist/index.html missing"; exit 1; }
+          test -d dist/_astro || { echo "dist/_astro (bundled JS/CSS) missing"; exit 1; }
+          grep -qi '</html>' dist/index.html || { echo "index.html looks truncated"; exit 1; }
+          echo "Build output verified"
+
+      - name: Verify copied public assets survived the build
+        run: |
+          test -f dist/logos/pushti-heritage-logo.png || { echo "logo missing"; exit 1; }
+          test -f dist/images/hero-mandala.svg || { echo "hero image missing"; exit 1; }
+          echo "Assets verified"
+
+      - name: Install browser for end-to-end checks
+        run: npx playwright install --with-deps chromium
+
+      - name: Check routes, accessibility, navigation and ordering
+        run: npm run test:e2e
+
+  # ─── Job 4: Deploy to Vercel ────────────────────────────────────────
+  deploy:
+    name: Deploy to Vercel
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Vercel CLI
+        run: npm install -g vercel@58.4.4
+
+      - name: Check deployment credentials
+        run: |
+          test -n "$VERCEL_TOKEN" || { echo "::error::Set the VERCEL_TOKEN secret."; exit 1; }
+          test -n "$VERCEL_ORG_ID" || { echo "::error::Set the VERCEL_ORG_ID secret."; exit 1; }
+          test -n "$VERCEL_PROJECT_ID" || { echo "::error::Set the VERCEL_PROJECT_ID secret."; exit 1; }
+
+      - name: Pull Vercel environment
+        run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+
+      - name: Build with Vercel (framework present -> Astro)
+        run: vercel build --prod --token="$VERCEL_TOKEN"
+
+      - name: Deploy to Vercel
+        run: vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"

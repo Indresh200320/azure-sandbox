@@ -1,0 +1,57 @@
+﻿---
+import { products, rupee } from '../data/products';
+import Ornament from './Ornament.astro';
+const blendNotes: Record<string, string> = {
+  classic: 'Your everyday ritual',
+  protein: 'For full, busy days',
+  digestive: 'A gentler kind of goodness',
+  energy: 'A brighter beginning',
+};
+---
+
+<section class="products" id="products" aria-labelledby="products-title">
+  <div class="container">
+    <div class="products-head">
+      <div>
+        <p class="eyebrow">The Pushti pantry</p><h2 class="display" id="products-title">
+          Find your kind<br />of <span>goodness.</span>
+        </h2>
+      </div>
+      <p>
+        Four thoughtful blends. One simple promise:<br />native ingredients, made with care.<br
+        /><span class="products-note">Every pack is 500 g.</span>
+      </p>
+    </div>
+    <ul class="cards">
+      {
+        products.map((p) => (
+          <li class={`card card-${p.key}`}>
+            <div class="card-art">
+              <span class="card-category">{blendNotes[p.key]}</span>
+              <Ornament class="card-flower" />
+              <div class="card-medallion">
+                <img src={p.img} alt={p.alt} loading="lazy" width="240" height="200" />
+              </div>
+              <span class="card-weight">{p.weight} · STONE-GROUND</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <>
+                  <h3>{p.name}</h3>
+                  <span class="price">{rupee(p.price)}</span>
+                </>
+              </div>
+              <p class="card-desc">{p.desc}</p>
+              <a class="card-cta" href="#order" data-blend={p.key}>
+                Choose {p.name.split(' ')[0]} <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="pantry-footnote">
+      <Ornament kind="sprig" /> A little something for every kind of morning.
+    </p>
+  </div>
+</section>

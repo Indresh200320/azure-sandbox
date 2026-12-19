@@ -3,8 +3,3 @@ kind: Kustomization
 resources:
   - deployment.yaml
   - service.yaml
-# A new hash is added to the name when the file changes, which rolls the pods.
-configMapGenerator:
-  - name: hello-page
-    files:
-      - index.html

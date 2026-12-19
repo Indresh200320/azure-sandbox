@@ -1,0 +1,8 @@
+dist/
+.astro/
+node_modules/
+.vercel/
+package-lock.json
+artifacts/
+test-results/
+playwright-report/

@@ -1,0 +1,105 @@
+﻿---
+import Ornament from './Ornament.astro';
+const steps = [
+  {
+    n: '01',
+    t: 'Sift by hand',
+    d: 'Native grains, patiently cleaned. Only the good grains make it through.',
+    icon: 'sift',
+  },
+  {
+    n: '02',
+    t: 'Roast it slow',
+    d: 'Each grain meets the low flame separately, until its own aroma fills the kitchen.',
+    icon: 'roast',
+  },
+  {
+    n: '03',
+    t: 'Grind on stone',
+    d: 'Rested, cooled, then stone-ground for that familiar, comforting texture.',
+    icon: 'grind',
+  },
+  {
+    n: '04',
+    t: 'Pack with care',
+    d: 'Blended to our recipes, sealed in small batches, and ready for your home.',
+    icon: 'pack',
+  },
+];
+---
+
+<section class="process" id="process" aria-labelledby="process-title">
+  <div class="container">
+    <div class="process-head">
+      <Ornament kind="sprig" />
+      <div>
+        <p class="eyebrow">The making</p><h2 class="display" id="process-title">
+          Good things<br /><span>take their time.</span>
+        </h2>
+      </div>
+      <p>Four thoughtful steps.<br />The way we’ve always known.</p>
+    </div>
+    <ol class="steps">
+      {
+        steps.map((step) => (
+          <li class="step">
+            <div class="step-top">
+              <>
+                <span class="step-num">{step.n}</span>
+                <span aria-hidden="true">✦</span>
+              </>
+            </div>
+            <svg
+              class="step-art"
+              viewBox="0 0 160 110"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              {step.icon === 'sift' && (
+                <>
+                  <ellipse cx="80" cy="55" rx="57" ry="23" />
+                  <path d="M23 55v14c0 31 114 31 114 0V55M38 45l72 28M55 35l69 29M34 63l70-27M55 74l70-28" />
+                  <path d="M58 20l4-6m18 10 3-8m18 9 5-6M62 97l3 6m20-7v7m18-9 2 7" />
+                </>
+              )}
+              {step.icon === 'roast' && (
+                <>
+                  <path d="M28 46h104q-4 40-52 40T28 46ZM28 52H15V39h14m103 13h13V39h-13M62 102q-10-10 2-21m17 22q13-12 0-22m21 20q-10-10-2-20M59 34q-13-8-1-21m23 21q-13-8-1-21m23 21q-13-8-1-21" />
+                  <ellipse cx="80" cy="46" rx="52" ry="9" />
+                </>
+              )}
+              {step.icon === 'grind' && (
+                <>
+                  <ellipse cx="80" cy="74" rx="59" ry="22" />
+                  <path d="M21 74v10c0 28 118 28 118 0V74" />
+                  <ellipse cx="80" cy="55" rx="48" ry="19" />
+                  <path d="M32 55v17c0 25 96 25 96 0V55M103 46V18h9v32" />
+                  <ellipse cx="80" cy="53" rx="10" ry="4" />
+                  <path d="M48 84v8m18-4v8m18-7v8m18-11v8m18-16v8" />
+                </>
+              )}
+              {step.icon === 'pack' && (
+                <>
+                  <path d="M51 18h58l-3 17 10 57H44l10-57ZM51 25h58M54 35h52M46 85h68" />
+                  <rect x="56" y="46" width="48" height="28" rx="2" />
+                  <path d="M80 68V52m0 9q-15-1-12-9 12 0 12 9Zm0 0q15-1 12-9-12 0-12 9Z" />
+                </>
+              )}
+            </svg>
+            <>
+              <h3>{step.t}</h3>
+              <p>{step.d}</p>
+            </>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="process-close">
+      <span aria-hidden="true">✦</span> Nothing rushed. Nothing unnecessary. <span
+        aria-hidden="true">✦</span
+      >
+    </p>
+  </div>
+</section>

@@ -1,0 +1,45 @@
+﻿---
+import Ornament from './Ornament.astro';
+import HeroArt from './HeroArt.astro';
+---
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-stitch" aria-hidden="true"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Native grains. Mysuru roots.</p>
+      <h1 class="display" id="hero-title">
+        A little grain.<br />A whole lot<br />of <span>goodness.</span>
+      </h1>
+      <p class="hero-lede">
+        Slow-roasted millets. Stone-ground grains. A little wisdom from our grandmothers, in every
+        spoonful.
+      </p>
+      <div class="hero-cta">
+        <a href="#products" class="btn-primary"
+          >Explore our blends <span aria-hidden="true">↗</span></a
+        >
+        <a href="#story" class="text-link">Meet Pushti <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-footnote">
+        <Ornament /><p>
+          Made by the hands of<br /><strong>a women’s collective in Mysuru.</strong>
+        </p>
+      </div>
+    </div>
+    <figure class="hero-plate">
+      <div class="hero-art-wrap">
+        <HeroArt />
+        <div class="hero-seal">
+          <span>THE SLOW</span><strong>good</strong><span>EVERY DAY</span>
+        </div>
+      </div>
+      <figcaption>Roasted with patience. Ground with care.</figcaption>
+    </figure>
+  </div>
+  <div class="hero-bottom">
+    <span lang="kn">ಪುಷ್ಟಿ</span><span>Goodness, rooted in tradition.</span><span aria-hidden="true"
+      >✦</span
+    >
+  </div>
+</section>

@@ -1,0 +1,25 @@
+[
+  {
+    "date": "2026-10-06",
+    "scope": "app",
+    "macrostructure": "Catalogue with custom illustration centerpiece",
+    "theme": "Custom Karnataka-inspired maximalism",
+    "nav": "N6 centred masthead",
+    "footer": "Ft5 statement",
+    "enrichment": "Original vector grain arch and botanical ornament",
+    "brief": "Whole-site maximalist redesign inspired by Karnataka and Indian arts",
+    "designSystem": "design.md",
+    "validation": {
+      "build": "passed",
+      "types": "22 files, zero errors or warnings",
+      "lint": "passed",
+      "format": "passed",
+      "browserTests": 29,
+      "routes": ["/", "/privacy", "/404.html"],
+      "widths": [320, 375, 414, 768, 1280, 1440],
+      "automatedAccessibility": "No axe WCAG A/AA violations on all three routes",
+      "fontLoading": "All three font families loaded locally; no external requests"
+    },
+    "deferredByOwner": "Real WhatsApp number; unavailable state and existing email contact shown"
+  }
+]

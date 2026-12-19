@@ -1,0 +1,35 @@
+﻿---
+import Ornament from './Ornament.astro';
+import Band from './Band.astro';
+const home = Astro.url.pathname === '/' ? '' : '/';
+---
+
+<footer class="footer">
+  <Band variant="dark" />
+  <div class="container">
+    <div class="footer-statement">
+      <Ornament kind="sprig" /><p>
+        Rooted in our soil.<br /><span>Made for your home.</span>
+      </p><Ornament kind="sprig" />
+    </div>
+    <div class="footer-middle">
+      <a class="footer-wordmark" href={home + '#top'} aria-label="Pushti home"
+        >Pushti<span lang="kn">ಪುಷ್ಟಿ</span></a
+      >
+      <p>Native grains. Patient hands.<br />Handcrafted in Mysuru, Karnataka.</p>
+      <a class="footer-email" href="mailto:wecare@pushtiproducts.in"
+        >Write to us <span aria-hidden="true">↗</span></a
+      >
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href={home + '#story'}>Our story</a><a href={home + '#process'}>The making</a>
+      <a href={home + '#products'}>Our blends</a><a href={home + '#order'}>Build an order</a>
+      <a href="/privacy">Privacy policy</a>
+    </nav>
+    <div class="footer-small">
+      <p>© {new Date().getFullYear()} Pushti Collective.</p><p>
+        With care, from Mysuru. <span aria-hidden="true">✦</span>
+      </p>
+    </div>
+  </div>
+</footer>

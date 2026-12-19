@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
+  <circle cx="120" cy="80" r="72" fill="none" stroke="#B8860B" stroke-width="1.5" opacity="0.4"/>
+  <circle cx="120" cy="80" r="64" fill="none" stroke="#B8860B" stroke-width="1" stroke-dasharray="2 5" opacity="0.35"/>
+  <!-- plate -->
+  <ellipse cx="120" cy="112" rx="64" ry="20" fill="#A0522D" stroke="#8B2500" stroke-width="2"/>
+  <ellipse cx="120" cy="109" rx="58" ry="16" fill="#EDE1CE" stroke="#D4A84B" stroke-width="1.5"/>
+  <!-- energy bar -->
+  <rect x="78" y="84" width="84" height="26" rx="13" fill="#6B3A1E" stroke="#8B2500" stroke-width="2"/>
+  <rect x="82" y="88" width="76" height="8" rx="4" fill="#8F6A3A" opacity="0.7"/>
+  <!-- dates on top -->
+  <ellipse cx="98" cy="84" rx="9" ry="6" fill="#3E2A1C" stroke="#2C1810" stroke-width="1.5"/>
+  <ellipse cx="136" cy="84" rx="9" ry="6" fill="#4A3020" stroke="#2C1810" stroke-width="1.5"/>
+  <!-- cashew -->
+  <path d="M116 96 C110 90 112 82 120 82 C128 82 130 90 124 96 C122 98 118 98 116 96 Z" fill="#E8CFA8" stroke="#B8860B" stroke-width="1.5"/>
+  <!-- almond -->
+  <ellipse cx="146" cy="96" rx="7" ry="4.5" fill="#C98F64" stroke="#A0522D" stroke-width="1.5" transform="rotate(-14 146 96)"/>
+  <!-- jaggery cubes -->
+  <g stroke="#8B2500" stroke-width="1.5">
+    <rect x="64" y="102" width="14" height="11" rx="2" fill="#C98F2F"/>
+    <rect x="170" y="100" width="14" height="11" rx="2" fill="#B8860B"/>
+  </g>
+  <!-- sparkles -->
+  <g fill="#D4A84B">
+    <path d="M64 66 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3 Z"/>
+    <path d="M178 58 l2.4 4.8 4.8 2.4 -4.8 2.4 -2.4 4.8 -2.4 -4.8 -4.8 -2.4 4.8 -2.4 Z"/>
+  </g>
+</svg>

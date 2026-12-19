@@ -1,0 +1,26 @@
+﻿---
+import OrderBuilder from './OrderBuilder';
+import Ornament from './Ornament.astro';
+---
+
+<section class="order" id="order" aria-labelledby="order-title">
+  <div class="container">
+    <div class="order-head">
+      <Ornament />
+      <p class="eyebrow">From Mysuru, to you</p>
+      <h2 class="display" id="order-title">Make room for<br /><span>a little Pushti.</span></h2>
+      <p>
+        Choose your blend and quantity. Your order comes together below.<br />Free delivery within
+        Mysuru on orders of ₹499 or more.
+      </p>
+    </div>
+    <OrderBuilder client:load />
+    <noscript
+      ><p class="no-script">
+        Enable JavaScript to build an order, or <a href="mailto:wecare@pushtiproducts.in"
+          >email Pushti</a
+        > with your chosen blend and quantity.
+      </p></noscript
+    >
+  </div>
+</section>

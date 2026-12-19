@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-05",
+  "framework": "Astro 4 with React 18 islands",
+  "sources": ["package.json", "src/styles/global.css", "src/layouts/Base.astro"],
+  "previousFonts": ["Fraunces", "Sora", "Space Grotesk"],
+  "previousPalette": "Ivory, umber, mineral maroon and gold",
+  "motion": "CSS and custom scroll script; no motion library",
+  "scope": ["/", "/privacy", "/404.html"],
+  "preserved": ["Routes", "Component ownership", "Product data", "Original logo", "Vector assets"],
+  "requestedChange": "Whole-site maximalist design inspired by Karnataka and Indian arts",
+  "system": "design.md",
+  "tokens": "tokens.css"
+}

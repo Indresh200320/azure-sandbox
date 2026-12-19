@@ -1,0 +1,238 @@
+---
+const petals = Array.from({ length: 24 }, (_, i) => i * 15);
+const seeds = Array.from({ length: 95 }, (_, i) => ({
+  x: 185 + ((i * 73) % 213),
+  y: 334 + ((i * 37) % 63),
+  rotation: (i * 43) % 180,
+}));
+---
+
+<svg class="hero-art" viewBox="0 0 580 590" role="img" aria-labelledby="harvest-art-title">
+  <title id="harvest-art-title">
+    An illustrated brass bowl of native grains, surrounded by millet stalks, flowers and an ornate
+    green and gold arch
+  </title>
+  <defs>
+    <pattern id="art-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="1.1" fill="var(--color-gold)" opacity=".35"></circle>
+    </pattern>
+    <pattern id="bowl-engraving" width="30" height="24" patternUnits="userSpaceOnUse">
+      <path
+        d="M0 22Q15 0 30 22M7 22Q15 11 23 22"
+        fill="none"
+        stroke="var(--color-gold-deep)"
+        stroke-width="1.2"></path>
+    </pattern>
+    <clipPath id="bowl-clip"><path d="M163 375Q175 485 290 489Q405 485 417 375Z"></path></clipPath>
+    <g id="art-flower">
+      {
+        Array.from({ length: 8 }, (_, i) => (
+          <ellipse
+            cx="0"
+            cy="-13"
+            rx="7"
+            ry="13"
+            transform={`rotate(${i * 45})`}
+            fill="var(--color-pink)"
+            stroke="var(--color-accent)"
+            stroke-width="1"
+          />
+        ))
+      }
+      <circle r="8" fill="var(--color-gold)" stroke="var(--color-accent)" stroke-width="2"></circle>
+      <circle r="3" fill="var(--color-accent)"></circle>
+    </g>
+    <g id="art-wheat" fill="var(--color-gold)" stroke="var(--color-gold)" stroke-width="1.5">
+      <path d="M0 8V-118" fill="none"></path>
+      {
+        Array.from({ length: 6 }, (_, i) => (
+          <>
+            <ellipse
+              cx="-8"
+              cy={-20 - i * 14}
+              rx="5"
+              ry="11"
+              transform={`rotate(-38 -8 ${-20 - i * 14})`}
+            />
+            <ellipse
+              cx="8"
+              cy={-27 - i * 14}
+              rx="5"
+              ry="11"
+              transform={`rotate(38 8 ${-27 - i * 14})`}
+            />
+          </>
+        ))
+      }
+      <path d="M0-102Q-10-115 0-130Q10-115 0-102Z"></path>
+    </g>
+    <g id="art-leaf" fill="var(--color-green)" stroke="var(--color-gold)" stroke-width="1.2">
+      <path d="M0 0Q-41-3-41-38Q-7-36 0 0Z"></path>
+      <path d="M-5-5L-33-30M-17-15L-29-14M-22-20L-22-29" fill="none"></path>
+    </g>
+  </defs>
+  <path
+    d="M40 550V237Q40 105 178 105Q194 51 251 61L290 22L329 61Q386 51 402 105Q540 105 540 237V550Z"
+    fill="var(--color-gold)"></path>
+  <path
+    d="M51 539V238Q51 117 187 117Q202 66 255 73L290 39L325 73Q378 66 393 117Q529 117 529 238V539Z"
+    fill="var(--color-accent-deep)"></path>
+  <path
+    d="M65 525V240Q65 132 197 132Q206 80 261 89L290 60L319 89Q374 80 383 132Q515 132 515 240V525Z"
+    fill="var(--color-green)"
+    stroke="var(--color-gold)"
+    stroke-width="2"></path>
+  <path
+    d="M75 518V240Q75 142 204 142Q215 92 265 101L290 77L315 101Q365 92 376 142Q505 142 505 240V518Z"
+    fill="url(#art-dots)"
+    stroke="var(--color-gold)"
+    stroke-dasharray="2 6"></path>
+  <g transform="translate(290 295)">
+    {
+      petals.map((angle) => (
+        <path
+          transform={`rotate(${angle})`}
+          d="M0-153Q-27-183 0-199Q27-183 0-153Z"
+          fill="var(--color-pink)"
+          stroke="var(--color-gold)"
+          stroke-width="1.3"
+        />
+      ))
+    }
+    <circle r="163" fill="var(--color-paper-2)" stroke="var(--color-gold)" stroke-width="4"
+    ></circle>
+    <circle r="152" fill="var(--color-accent)" stroke="var(--color-gold-deep)" stroke-width="2"
+    ></circle>
+    <circle r="144" fill="none" stroke="var(--color-gold)" stroke-dasharray="2 7" stroke-width="3"
+    ></circle>
+    <circle r="129" fill="var(--color-accent-deep)" stroke="var(--color-gold)"></circle>
+    {
+      Array.from({ length: 16 }, (_, i) => (
+        <path
+          d="M0-123Q-10-109 0-98Q10-109 0-123Z"
+          transform={`rotate(${i * 22.5})`}
+          fill="var(--color-gold)"
+        />
+      ))
+    }
+  </g>
+  <g fill="none" stroke="var(--color-gold)" stroke-width="2">
+    <path
+      d="M193 426Q116 355 100 217M187 428Q94 364 82 299M388 431Q467 366 476 213M397 440Q478 406 495 312"
+    ></path>
+  </g>
+  <use href="#art-wheat" transform="translate(121 322) rotate(-16) scale(.85)"></use>
+  <use href="#art-wheat" transform="translate(154 351) rotate(-33) scale(.78)"></use>
+  <use href="#art-wheat" transform="translate(451 329) rotate(21) scale(.94)"></use>
+  <use href="#art-wheat" transform="translate(419 348) rotate(38) scale(.72)"></use>
+  <g stroke="var(--color-gold)" fill="var(--color-pink)">
+    <path d="M205 368Q199 285 225 217M377 367Q365 270 334 211" fill="none" stroke-width="3"></path>
+    {
+      Array.from({ length: 6 }, (_, i) => (
+        <ellipse
+          cx={215 + i * 2}
+          cy={269 - i * 11}
+          rx="12"
+          ry="8"
+          transform={`rotate(-25 ${215 + i * 2} ${269 - i * 11})`}
+        />
+      ))
+    }
+    {
+      Array.from({ length: 6 }, (_, i) => (
+        <ellipse
+          cx={351 - i * 3}
+          cy={272 - i * 11}
+          rx="12"
+          ry="8"
+          transform={`rotate(25 ${351 - i * 3} ${272 - i * 11})`}
+        />
+      ))
+    }
+  </g>
+  <ellipse cx="290" cy="489" rx="157" ry="20" fill="var(--color-accent-deep)"></ellipse>
+  <path
+    d="M163 375Q175 485 290 489Q405 485 417 375Z"
+    fill="var(--color-gold)"
+    stroke="var(--color-gold-deep)"
+    stroke-width="3"></path>
+  <path
+    d="M164 405Q290 464 415 405M188 447Q290 494 393 447"
+    fill="none"
+    stroke="var(--color-gold-deep)"
+    stroke-width="2"></path>
+  <rect
+    x="160"
+    y="406"
+    width="260"
+    height="81"
+    clip-path="url(#bowl-clip)"
+    fill="url(#bowl-engraving)"></rect>
+  <ellipse
+    cx="290"
+    cy="374"
+    rx="131"
+    ry="51"
+    fill="var(--color-gold)"
+    stroke="var(--color-gold-deep)"
+    stroke-width="3"></ellipse>
+  <ellipse
+    cx="290"
+    cy="366"
+    rx="119"
+    ry="42"
+    fill="var(--color-paper-2)"
+    stroke="var(--color-gold-deep)"
+    stroke-width="2"></ellipse>
+  {
+    seeds.map((seed, i) => (
+      <ellipse
+        cx={seed.x}
+        cy={seed.y}
+        rx="3.1"
+        ry="1.9"
+        transform={`rotate(${seed.rotation} ${seed.x} ${seed.y})`}
+        fill={i % 3 === 0 ? 'var(--color-accent)' : 'var(--color-gold-deep)'}
+      />
+    ))
+  }
+  <g transform="translate(305 364)">
+    <path
+      d="M0 0L84-101Q93-111 98-105Q103-99 94-89L13 10"
+      fill="var(--color-gold)"
+      stroke="var(--color-gold-deep)"
+      stroke-width="2"></path>
+    <ellipse
+      cx="-4"
+      cy="7"
+      rx="29"
+      ry="15"
+      transform="rotate(-29)"
+      fill="var(--color-gold)"
+      stroke="var(--color-gold-deep)"
+      stroke-width="2"></ellipse>
+    <ellipse cx="-4" cy="7" rx="20" ry="8" transform="rotate(-29)" fill="var(--color-paper-2)"
+    ></ellipse>
+  </g>
+  <g fill="none" stroke="var(--color-gold)" stroke-width="2">
+    <path d="M68 502Q68 405 152 384M511 502Q505 406 424 389"></path>
+  </g>
+  <use href="#art-leaf" transform="translate(88 443) rotate(16)"></use>
+  <use href="#art-leaf" transform="translate(116 408) rotate(87)"></use>
+  <use href="#art-leaf" transform="translate(487 441) rotate(74)"></use>
+  <use href="#art-leaf" transform="translate(460 412) rotate(7)"></use>
+  <use href="#art-flower" transform="translate(110 457) scale(.9)"></use>
+  <use href="#art-flower" transform="translate(465 470) scale(1.05)"></use>
+  <use href="#art-flower" transform="translate(143 405) scale(.65)"></use>
+  <use href="#art-flower" transform="translate(439 415) scale(.7)"></use>
+  <path d="M33 553H547M45 562H535" stroke="var(--color-gold)" stroke-width="3"></path>
+  {
+    Array.from({ length: 17 }, (_, i) => (
+      <path
+        d={`M${50 + i * 30} 541l10-10 10 10-10 10Z`}
+        fill="var(--color-pink)"
+        stroke="var(--color-gold)"
+      />
+    ))
+  }
+</svg>

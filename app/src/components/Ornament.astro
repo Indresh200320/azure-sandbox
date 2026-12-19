@@ -1,0 +1,51 @@
+---
+interface Props {
+  kind?: 'flower' | 'sprig';
+  class?: string;
+}
+const { kind = 'flower', class: className = '' } = Astro.props;
+---
+
+<svg
+  class:list={['ornament', className]}
+  viewBox="0 0 100 100"
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  {
+    kind === 'flower' ? (
+      <>
+        {Array.from({ length: 8 }, (_, i) => (
+          <g transform={`rotate(${i * 45} 50 50)`}>
+            <path d="M50 46C28 33 36 12 50 5C64 12 72 33 50 46Z" fill="currentColor" />
+            <path d="M50 37V14" stroke="var(--color-paper)" stroke-width="1.2" />
+          </g>
+        ))}
+        <circle
+          cx="50"
+          cy="50"
+          r="14"
+          fill="var(--color-gold)"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+        <circle cx="50" cy="50" r="6" fill="currentColor" />
+        <circle cx="50" cy="50" r="2" fill="var(--color-paper)" />
+      </>
+    ) : (
+      <g stroke="currentColor" stroke-width="1.8">
+        <path d="M48 94Q40 46 55 5M48 76L21 48M46 58L72 29M49 40L35 20" />
+        <path
+          d="M46 77Q14 76 12 43Q36 43 46 77ZM46 59Q75 59 80 22Q52 25 46 59ZM49 42Q21 34 29 10Q47 15 49 42ZM51 30Q67 18 57 2Q45 12 51 30Z"
+          fill="currentColor"
+        />
+        <path
+          d="M19 52L39 71M72 32L53 51M33 18L44 34"
+          stroke="var(--color-gold)"
+          stroke-width="1"
+        />
+      </g>
+    )
+  }
+</svg>

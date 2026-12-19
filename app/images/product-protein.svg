@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
+  <circle cx="120" cy="80" r="72" fill="none" stroke="#B8860B" stroke-width="1.5" opacity="0.4"/>
+  <circle cx="120" cy="80" r="64" fill="none" stroke="#B8860B" stroke-width="1" stroke-dasharray="2 5" opacity="0.35"/>
+  <!-- plate -->
+  <ellipse cx="120" cy="110" rx="62" ry="22" fill="#8B2500"/>
+  <ellipse cx="120" cy="107" rx="62" ry="22" fill="#A0522D"/>
+  <ellipse cx="120" cy="107" rx="62" ry="22" fill="none" stroke="#D4A84B" stroke-width="1.5"/>
+  <!-- sprouts mound -->
+  <path d="M78 108 C82 84 100 68 120 68 C140 68 158 84 162 108 Z" fill="#C6B382" stroke="#8B2500" stroke-width="2"/>
+  <!-- sprouted moong -->
+  <g fill="#8FA46A" stroke="#6B7B5E" stroke-width="0.6">
+    <ellipse cx="100" cy="82" rx="4.5" ry="3"/><ellipse cx="118" cy="76" rx="4.5" ry="3"/>
+    <ellipse cx="136" cy="82" rx="4.5" ry="3"/><ellipse cx="94" cy="94" rx="4.5" ry="3"/>
+    <ellipse cx="122" cy="90" rx="4.5" ry="3"/><ellipse cx="144" cy="94" rx="4.5" ry="3"/>
+    <ellipse cx="110" cy="100" rx="4.5" ry="3"/><ellipse cx="132" cy="100" rx="4.5" ry="3"/>
+  </g>
+  <!-- sprout tails -->
+  <g fill="none" stroke="#F5EFE6" stroke-width="1.6" stroke-linecap="round">
+    <path d="M100 79 q4 -7 8 -8"/><path d="M118 73 q5 -6 9 -7"/>
+    <path d="M136 79 q5 -6 8 -7"/><path d="M122 87 q4 -7 9 -9"/>
+    <path d="M144 91 q4 -6 8 -8"/>
+  </g>
+  <!-- seeds -->
+  <g fill="#D4A84B">
+    <circle cx="74" cy="116" r="3"/><circle cx="88" cy="120" r="2.6"/>
+    <circle cx="158" cy="118" r="3"/><circle cx="168" cy="112" r="2.6"/>
+  </g>
+</svg>

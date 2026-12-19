@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 520">
+  <!-- Woman artisan roasting grains — Mysore folk art style -->
+  <defs>
+    <linearGradient id="backG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5EFE6"/>
+      <stop offset="100%" stop-color="#EDE1CE"/>
+    </linearGradient>
+    <radialGradient id="fireG" cx="50%" cy="80%" r="60%">
+      <stop offset="0%" stop-color="#C1440E" opacity="0.5"/>
+      <stop offset="100%" stop-color="#C1440E" opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="480" height="520" fill="url(#backG)"/>
+
+  <!-- decorative corner flourishes -->
+  <g fill="none" stroke="#B8860B" stroke-width="1.5" opacity="0.5">
+    <path d="M24 24 q40 0 40 40 M456 24 q-40 0 -40 40 M24 496 q40 0 40 -40 M456 496 q-40 0 -40 -40"/>
+    <circle cx="40" cy="40" r="6"/>
+    <circle cx="440" cy="40" r="6"/>
+    <circle cx="40" cy="480" r="6"/>
+    <circle cx="440" cy="480" r="6"/>
+  </g>
+
+  <!-- floor line -->
+  <line x1="60" y1="430" x2="420" y2="430" stroke="#8B2500" stroke-width="2" opacity="0.35"/>
+
+  <!-- seated artisan -->
+  <g>
+    <!-- lower sari -->
+    <path d="M150 430 C150 350 200 320 240 320 C280 320 330 350 330 430 Z"
+          fill="#C1440E" stroke="#8B2500" stroke-width="2.5"/>
+    <!-- sari pleats -->
+    <path d="M185 425 C188 380 210 348 230 336" fill="none" stroke="#B8860B" stroke-width="2"/>
+    <path d="M230 430 C232 385 246 352 258 338" fill="none" stroke="#B8860B" stroke-width="2"/>
+    <path d="M290 422 C285 380 268 352 252 338" fill="none" stroke="#B8860B" stroke-width="1.5" opacity="0.7"/>
+
+    <!-- torso -->
+    <path d="M208 322 C205 268 214 236 240 232 C266 236 275 268 272 322 Z"
+          fill="#A0522D" stroke="#8B2500" stroke-width="2.5"/>
+    <!-- blouse detail -->
+    <path d="M214 260 h52" stroke="#D4A84B" stroke-width="2"/>
+    <path d="M210 285 h60" stroke="#D4A84B" stroke-width="1.5" opacity="0.6"/>
+
+    <!-- head -->
+    <circle cx="240" cy="196" r="34" fill="#C98F64" stroke="#8B2500" stroke-width="2.5"/>
+    <!-- hair with bun -->
+    <path d="M206 192 a34 34 0 0 1 68 0 l0 -8 a34 30 0 0 0 -68 0 Z" fill="#2C1810"/>
+    <circle cx="240" cy="158" r="12" fill="#2C1810"/>
+    <!-- flower on bun -->
+    <circle cx="240" cy="150" r="5" fill="#D4A84B" stroke="#8B2500" stroke-width="1.2"/>
+    <!-- eyes & smile -->
+    <path d="M226 196 q5 -5 10 0 M246 196 q5 -5 10 0" fill="none" stroke="#2C1810" stroke-width="2" stroke-linecap="round"/>
+    <path d="M232 208 q8 7 16 0" fill="none" stroke="#8B2500" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- earrings -->
+    <circle cx="208" cy="202" r="4" fill="#B8860B"/>
+    <circle cx="272" cy="202" r="4" fill="#B8860B"/>
+    <!-- necklaces -->
+    <path d="M222 226 q18 14 36 0" fill="none" stroke="#B8860B" stroke-width="2.5"/>
+
+    <!-- arms -->
+    <path d="M210 250 C185 265 170 290 165 315" fill="none" stroke="#C98F64" stroke-width="14" stroke-linecap="round"/>
+    <path d="M270 250 C295 262 310 285 318 306" fill="none" stroke="#C98F64" stroke-width="14" stroke-linecap="round"/>
+    <!-- bangles -->
+    <circle cx="168" cy="312" r="9" fill="none" stroke="#B8860B" stroke-width="2.5"/>
+    <circle cx="316" cy="303" r="9" fill="none" stroke="#B8860B" stroke-width="2.5"/>
+
+    <!-- ladle in right hand -->
+    <line x1="318" y1="308" x2="352" y2="352" stroke="#6B3A1E" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="356" cy="358" rx="12" ry="7" fill="#8F6A3A" stroke="#6B3A1E" stroke-width="2" transform="rotate(38 356 358)"/>
+  </g>
+
+  <!-- roasting pan over fire -->
+  <g>
+    <ellipse cx="240" cy="418" rx="110" ry="26" fill="url(#fireG)"/>
+    <!-- flames -->
+    <g fill="#C1440E" opacity="0.75">
+      <path d="M196 424 q-8 -20 6 -30 q2 14 10 16 q-4 -18 8 -26 q6 16 -2 28 q10 -4 10 -16 q10 12 -2 28 q-14 10 -30 0 Z">
+        <animate attributeName="opacity" values="0.6;0.9;0.6" dur="1.6s" repeatCount="indefinite"/>
+      </path>
+      <path d="M258 424 q-6 -16 5 -24 q2 10 8 12 q-3 -14 7 -20 q4 12 -2 22 q8 -4 9 -12 q7 10 -3 22 q-11 8 -24 0 Z" fill="#D4A84B" opacity="0.85">
+        <animate attributeName="opacity" values="0.85;0.55;0.85" dur="1.3s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    <!-- pan -->
+    <ellipse cx="240" cy="392" rx="96" ry="22" fill="#3A2417" stroke="#B8860B" stroke-width="2.5"/>
+    <ellipse cx="240" cy="384" rx="88" ry="16" fill="#5E4426"/>
+    <!-- roasting grains in pan -->
+    <g fill="#D4A84B">
+      <ellipse cx="206" cy="380" rx="5" ry="3">
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 -7;0 0" dur="1.1s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="238" cy="378" rx="5" ry="3" fill="#C98F2F">
+        <animateTransform attributeName="transform" type="translate" values="0 -5;0 2;0 -5" dur="0.9s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="268" cy="381" rx="5" ry="3" fill="#A8823E">
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 -8;0 0" dur="1.3s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="221" cy="386" rx="4" ry="2.5" fill="#D4A84B"/>
+      <ellipse cx="253" cy="387" rx="4" ry="2.5" fill="#A8823E"/>
+    </g>
+  </g>
+
+  <!-- grain sack -->
+  <g>
+    <path d="M96 430 C92 386 106 352 128 346 C146 342 158 358 158 382 C158 400 152 420 148 430 Z"
+          fill="#EDE1CE" stroke="#8B2500" stroke-width="2.5"/>
+    <path d="M104 366 q24 14 46 8" fill="none" stroke="#B8860B" stroke-width="2"/>
+    <path d="M100 392 q26 16 50 8" fill="none" stroke="#B8860B" stroke-width="1.5" opacity="0.7"/>
+    <!-- spilling grains -->
+    <g fill="#D4A84B">
+      <circle cx="150" cy="432" r="3.5"/><circle cx="162" cy="436" r="3"/><circle cx="174" cy="431" r="3.5"/>
+      <circle cx="165" cy="443" r="2.5"/><circle cx="152" cy="443" r="2.5"/>
+    </g>
+  </g>
+
+  <!-- steam wisps from pan -->
+  <g fill="none" stroke="#A19A8B" stroke-width="2.5" stroke-linecap="round" opacity="0.4">
+    <path d="M262 360 q-8 -14 0 -26 q8 -10 0 -22">
+      <animate attributeName="opacity" values="0.25;0.5;0.25" dur="3s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- caption -->
+  <g>
+    <rect x="140" y="462" width="200" height="34" rx="17" fill="#F5EFE6" stroke="#B8860B" stroke-width="1.5"/>
+    <text x="240" y="484" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="2" fill="#8B2500">THE ARTISANS OF MYSURU</text>
+  </g>
+</svg>

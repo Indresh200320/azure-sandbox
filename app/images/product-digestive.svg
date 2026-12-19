@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
+  <circle cx="120" cy="80" r="72" fill="none" stroke="#B8860B" stroke-width="1.5" opacity="0.4"/>
+  <circle cx="120" cy="80" r="64" fill="none" stroke="#B8860B" stroke-width="1" stroke-dasharray="2 5" opacity="0.35"/>
+  <!-- brass tumbler -->
+  <g>
+    <path d="M98 56 h44 l-6 56 h-32 Z" fill="#D4A84B" stroke="#8B2500" stroke-width="2.5"/>
+    <ellipse cx="120" cy="56" rx="22" ry="6" fill="#EDE1CE" stroke="#8B2500" stroke-width="2"/>
+    <path d="M103 74 h34 M101 88 h38" stroke="#B8860B" stroke-width="1.5" opacity="0.7"/>
+  </g>
+  <!-- herb leaves -->
+  <g>
+    <path d="M112 108 C104 116 96 118 88 114 C94 106 102 104 110 106 Z" fill="#6B7B5E" stroke="#4A5840" stroke-width="1.5"/>
+    <path d="M128 108 C136 116 144 118 152 114 C146 106 138 104 130 106 Z" fill="#8FA46A" stroke="#4A5840" stroke-width="1.5"/>
+    <path d="M100 110 C114 104 128 104 141 110" fill="none" stroke="#4A5840" stroke-width="1.2"/>
+  </g>
+  <!-- mint sprig floating -->
+  <g transform="translate(160 42)">
+    <path d="M0 12 C-3 3 -12 0 -16 2 C-13 -6 -3 -9 1 -5 C5 -10 14 -9 17 -3 C10 0 6 5 5 11 Z" fill="#6B7B5E" stroke="#4A5840" stroke-width="1.5"/>
+  </g>
+  <!-- coriander dot accents -->
+  <g fill="#8FA46A">
+    <circle cx="70" cy="118" r="2.8"/><circle cx="80" cy="124" r="2.4"/><circle cx="168" cy="122" r="2.8"/>
+  </g>
+</svg>
