@@ -69,7 +69,7 @@ jobs:
         run: |
           echo "Waiting for LoadBalancer IP..."
           for i in $(seq 1 30); do
-            IP=$(kubectl -n hello get svc hello -o jsonpath='{.status.loadBalancer.ingress[0].ip}' 2>/dev/null)
+            IP=$(kubectl -n hello get svc hello -o jsonpath='{.status.loadBalancer.ingress[0].ip}' 2>/dev/null || true)
             if [ -n "$IP" ]; then
               echo "App is live at: http://$IP"
               exit 0
